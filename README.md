@@ -73,20 +73,19 @@ Bearer <key>"`. Gemini: Settings → Apps → Connections.
 
 ## Install locally (stdio)
 
-Run directly from GitHub via `uvx` (or install the prebuilt `.whl` from [Releases](https://github.com/lorquaid/black-flag-alert-mcp/releases)):
-
 ```bash
-uvx --from git+https://github.com/lorquaid/black-flag-alert-mcp bfa-mcp
-# or from a local clone:
-uv sync
+uv tool install bfa-mcp
+# or run without installing:
+uvx bfa-mcp
+# or with pip:
+pip install bfa-mcp
 ```
 
 ```json
 {
   "mcpServers": {
     "black-flag-alert": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/lorquaid/black-flag-alert-mcp", "bfa-mcp"],
+      "command": "bfa-mcp",
       "env": { "BFA_API_KEY": "bfa_live_..." }
     }
   }
