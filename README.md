@@ -1,5 +1,6 @@
 # Black Flag Alert MCP Server
 
+[![PyPI](https://img.shields.io/pypi/v/bfa-mcp)](https://pypi.org/project/bfa-mcp/)
 [![Glama MCP Server](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.blackflagalert/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.blackflagalert/mcp)
 
