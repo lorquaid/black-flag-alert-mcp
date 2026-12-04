@@ -1,17 +1,31 @@
 # Black Flag Alert MCP Server
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/com.blackflagalert/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.blackflagalert/mcp)
+
 UK company credit-risk intelligence as native tools for your AI agent — Claude,
 Cursor, Windsurf, Cline, ChatGPT connectors, Gemini, or any Model Context
 Protocol client.
 
-Black Flag Alert scores every company registered in England & Wales with the
-R-Score (0–100) — filed accounts, filing behaviour, charges, CCJs and winding-up
-activity combined into one number — and serves it through one MCP endpoint.
+Black Flag Alert scores every limited company registered in England & Wales with
+the R-Score (0–100) — filed accounts, filing behaviour, charges, CCJs and High
+Court winding-up activity combined into one score — and serves it through one
+hosted MCP endpoint or local stdio wrapper.
 
-- Endpoint: https://blackflagalert.com/api/mcp (streamable HTTP, MCP 2025-06-18)
-- API keys: free trial, no card — https://blackflagalert.com/developers
-- Coverage: England & Wales (5.1M companies). SC/NI/R/FC/OE prefixes are out of coverage.
-- Methodology: https://blackflagalert.com/methodology
+- Hosted MCP endpoint: https://blackflagalert.com/api/mcp (Streamable HTTP, MCP 2025-06-18; unauthenticated `initialize` and `tools/list` supported)
+- OAuth protected-resource metadata (RFC 9728): https://blackflagalert.com/.well-known/oauth-protected-resource
+- API discovery index: https://blackflagalert.com/.well-known/apis.json
+- Free 14-day trial API key (100 calls + 20 contact lookups/day, no card): https://blackflagalert.com/developers
+- Coverage: England & Wales (5.1M companies, ~3.64M R-Scored). SC/NI/R/FC/OE prefixes are out of coverage.
+- Methodology & benchmarks: https://blackflagalert.com/methodology
+
+## Inspect & Try Online (Glama)
+
+Listed and independently graded on [Glama MCP Servers](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp)
+and as a [Glama Remote MCP Connector](https://glama.ai/mcp/connectors/com.blackflagalert/mcp), where you can:
+
+- browse all 6 tool definitions and check the server quality score
+- test the tools online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Tools
 
@@ -24,9 +38,19 @@ activity combined into one number — and serves it through one MCP endpoint.
 | `batch_enrich` | Up to 50 companies in one call: score, status, overdue, exposure | calls |
 | `usage` | Your key's rolling-24h usage vs limits | free |
 
+## Quickstart: Get a free API key
+
+```bash
+curl -X POST https://blackflagalert.com/api/v2/signup \
+  -H "Content-Type: application/json" \
+  -d '{"email": "you@company.com"}'
+```
+
+Your trial key is returned immediately (14 days, 100 calls + 20 contact lookups per 24h).
+
 ## Connect (remote, no install)
 
-Works with any client that supports remote MCP servers:
+Works with any client that supports remote Streamable HTTP MCP servers:
 
 ```json
 {
@@ -49,17 +73,20 @@ Bearer <key>"`. Gemini: Settings → Apps → Connections.
 
 ## Install locally (stdio)
 
+Run directly from GitHub via `uvx` (or install the prebuilt `.whl` from [Releases](https://github.com/lorquaid/black-flag-alert-mcp/releases)):
+
 ```bash
-uv tool install bfa-mcp        # once published to PyPI
-# or from source:
-uv sync                        # in this repo
+uvx --from git+https://github.com/lorquaid/black-flag-alert-mcp bfa-mcp
+# or from a local clone:
+uv sync
 ```
 
 ```json
 {
   "mcpServers": {
     "black-flag-alert": {
-      "command": "bfa-mcp",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/lorquaid/black-flag-alert-mcp", "bfa-mcp"],
       "env": { "BFA_API_KEY": "bfa_live_..." }
     }
   }
