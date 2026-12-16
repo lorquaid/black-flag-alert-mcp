@@ -4,6 +4,8 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lorquaid/black-flag-alert-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.blackflagalert/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.blackflagalert/mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lorquaid-black-flag-alert-mcp-ce6d64e2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lorquaid-black-flag-alert-mcp-ce6d64e2)
+
 UK company credit-risk intelligence as native tools for your AI agent — Claude,
 Cursor, Windsurf, Cline, ChatGPT connectors, Gemini, or any Model Context
 Protocol client.
